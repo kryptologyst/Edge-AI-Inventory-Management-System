@@ -1,0 +1,57 @@
+# Device Configuration Files
+
+## Raspberry Pi 4 Configuration
+device:
+  name: "Raspberry Pi 4"
+  cpu_cores: 4
+  ram_mb: 4000
+  storage_gb: 32
+  power_watts: 3.5
+  recommended_model: "quantized"
+  runtime: "tflite"
+  optimization_flags: ["--optimize-for-size"]
+  memory_limit_mb: 2000
+  inference_time_ms: 15
+  thermal_threshold_c: 80
+
+## Jetson Nano Configuration
+device:
+  name: "Jetson Nano"
+  cpu_cores: 4
+  ram_mb: 4000
+  storage_gb: 16
+  power_watts: 5.0
+  recommended_model: "pruned"
+  runtime: "onnx"
+  optimization_flags: ["--use-gpu"]
+  memory_limit_mb: 2000
+  inference_time_ms: 8
+  thermal_threshold_c: 85
+
+## Android Phone Configuration
+device:
+  name: "Android Phone"
+  cpu_cores: 8
+  ram_mb: 6000
+  storage_gb: 64
+  power_watts: 2.0
+  recommended_model: "quantized"
+  runtime: "tflite"
+  optimization_flags: ["--optimize-for-latency"]
+  memory_limit_mb: 1000
+  inference_time_ms: 5
+  thermal_threshold_c: 45
+
+## ESP32 MCU Configuration
+device:
+  name: "ESP32 MCU"
+  cpu_cores: 2
+  ram_mb: 320
+  storage_mb: 4
+  power_watts: 0.1
+  recommended_model: "student"
+  runtime: "tflite"
+  optimization_flags: ["--quantize", "--optimize-for-size"]
+  memory_limit_mb: 100
+  inference_time_ms: 50
+  thermal_threshold_c: 125

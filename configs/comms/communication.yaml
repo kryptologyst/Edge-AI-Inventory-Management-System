@@ -1,0 +1,59 @@
+# Communication Configuration Files
+
+## MQTT Configuration
+mqtt:
+  broker:
+    host: "localhost"
+    port: 1883
+    keepalive: 60
+    username: null
+    password: null
+    ssl: false
+    ssl_cert: null
+    ssl_key: null
+    ssl_ca: null
+  
+  topics:
+    events: "inventory/events"
+    predictions: "inventory/predictions"
+    alerts: "inventory/alerts"
+    status: "inventory/status"
+  
+  qos:
+    events: 1
+    predictions: 1
+    alerts: 2
+    status: 0
+  
+  client:
+    client_id_prefix: "inventory_edge"
+    clean_session: true
+    reconnect_delay: 5
+    max_reconnect_delay: 60
+
+## WebSocket Configuration
+websocket:
+  host: "localhost"
+  port: 8765
+  path: "/ws"
+  ssl: false
+  ping_interval: 30
+  ping_timeout: 10
+  max_size: 1048576  # 1MB
+
+## HTTP API Configuration
+http:
+  host: "localhost"
+  port: 8000
+  cors_origins: ["*"]
+  max_request_size: 10485760  # 10MB
+  timeout: 30
+
+## Serial Communication (for MCU)
+serial:
+  port: "/dev/ttyUSB0"
+  baudrate: 115200
+  timeout: 1
+  parity: "N"
+  stopbits: 1
+  bytesize: 8

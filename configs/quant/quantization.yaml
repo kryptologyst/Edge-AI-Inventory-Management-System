@@ -1,0 +1,43 @@
+# Quantization Configuration Files
+
+## Post-Training Quantization
+quantization:
+  post_training:
+    optimization: "default"  # default, size, latency
+    representative_samples: 100
+    target_spec:
+      supported_ops: ["TFLITE_BUILTINS_INT8"]
+    inference_types:
+      input: "int8"
+      output: "int8"
+    calibration_method: "min_max"
+
+## Quantization-Aware Training
+quantization:
+  aware_training:
+    epochs: 25
+    learning_rate: 0.001
+    batch_size: 32
+    quantization_schedule:
+      initial_sparsity: 0.0
+      final_sparsity: 0.5
+      begin_step: 0
+      end_step: 1000
+
+## Dynamic Quantization
+quantization:
+  dynamic:
+    enabled: true
+    weight_bits: 8
+    activation_bits: 8
+    per_channel: true
+
+## Static Quantization
+quantization:
+  static:
+    enabled: true
+    calibration_dataset_size: 200
+    calibration_method: "percentile"
+    percentile: 99.9
+    symmetric: true
+    per_channel: true
